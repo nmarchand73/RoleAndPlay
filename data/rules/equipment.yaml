@@ -1,0 +1,365 @@
+equipment:
+  weapons:
+    melee:
+      sword:
+        name: "Épée"
+        type: "arme de mêlée"
+        damage: "1d8"
+        damage_type: "tranchant"
+        weight: 3
+        cost: 15
+        properties: ["polyvalente"]
+        description: "Une épée standard, fiable et équilibrée"
+      
+      dagger:
+        name: "Dague"
+        type: "arme de mêlée"
+        damage: "1d4"
+        damage_type: "perforant"
+        weight: 1
+        cost: 2
+        properties: ["finesse", "lancer", "légère"]
+        description: "Une dague courte et discrète"
+      
+      axe:
+        name: "Hache"
+        type: "arme de mêlée"
+        damage: "1d8"
+        damage_type: "tranchant"
+        weight: 4
+        cost: 10
+        properties: ["lancer"]
+        description: "Une hache de guerre robuste"
+      
+      mace:
+        name: "Masse"
+        type: "arme de mêlée"
+        damage: "1d6"
+        damage_type: "contondant"
+        weight: 4
+        cost: 5
+        properties: []
+        description: "Une masse lourde et efficace"
+    
+    ranged:
+      bow:
+        name: "Arc"
+        type: "arme à distance"
+        damage: "1d8"
+        damage_type: "perforant"
+        weight: 2
+        cost: 25
+        properties: ["munitions", "deux mains"]
+        description: "Un arc long de qualité"
+      
+      crossbow:
+        name: "Arbalète"
+        type: "arme à distance"
+        damage: "1d10"
+        damage_type: "perforant"
+        weight: 5
+        cost: 50
+        properties: ["munitions", "rechargement", "deux mains"]
+        description: "Une arbalète puissante mais lente"
+      
+      sling:
+        name: "Fronde"
+        type: "arme à distance"
+        damage: "1d4"
+        damage_type: "contondant"
+        weight: 0
+        cost: 1
+        properties: ["munitions"]
+        description: "Une fronde simple et légère"
+
+  armor:
+    light:
+      leather:
+        name: "Armure de cuir"
+        type: "armure légère"
+        ac_bonus: 1
+        weight: 10
+        cost: 10
+        properties: []
+        description: "Armure de cuir souple et flexible"
+      
+      studded_leather:
+        name: "Cuir clouté"
+        type: "armure légère"
+        ac_bonus: 2
+        weight: 13
+        cost: 45
+        properties: []
+        description: "Cuir renforcé de rivets métalliques"
+    
+    medium:
+      hide:
+        name: "Armure de peau"
+        type: "armure intermédiaire"
+        ac_bonus: 2
+        weight: 12
+        cost: 10
+        properties: []
+        description: "Armure faite de peaux d'animaux"
+      
+      chain_shirt:
+        name: "Chemise de mailles"
+        type: "armure intermédiaire"
+        ac_bonus: 3
+        weight: 20
+        cost: 50
+        properties: []
+        description: "Chemise de mailles fine et flexible"
+    
+    heavy:
+      chain_mail:
+        name: "Cotte de mailles"
+        type: "armure lourde"
+        ac_bonus: 4
+        weight: 55
+        cost: 75
+        properties: ["désavantage discrétion"]
+        description: "Cotte de mailles complète et protectrice"
+      
+      plate:
+        name: "Armure de plates"
+        type: "armure lourde"
+        ac_bonus: 6
+        weight: 65
+        cost: 1500
+        properties: ["désavantage discrétion"]
+        description: "Armure de plaques complète, très protectrice"
+
+  shields:
+    shield:
+      name: "Bouclier"
+      type: "bouclier"
+      ac_bonus: 2
+      weight: 6
+      cost: 10
+      properties: []
+      description: "Bouclier rond standard"
+
+  tools:
+    adventuring_gear:
+      rope:
+        name: "Corde de chanvre"
+        type: "outil"
+        weight: 10
+        cost: 2
+        properties: []
+        description: "Corde de 15 mètres, résistante"
+      
+      torch:
+        name: "Torche"
+        type: "outil"
+        weight: 1
+        cost: 1
+        properties: ["éclairage"]
+        description: "Torche qui brûle pendant 1 heure"
+      
+      crowbar:
+        name: "Pied-de-biche"
+        type: "outil"
+        weight: 5
+        cost: 2
+        properties: ["avantage force"]
+        description: "Outil pour forcer les portes et coffres"
+      
+      grappling_hook:
+        name: "Grappin"
+        type: "outil"
+        weight: 4
+        cost: 2
+        properties: []
+        description: "Grappin avec corde pour l'escalade"
+      
+      lockpicks:
+        name: "Outils de voleur"
+        type: "outil"
+        weight: 1
+        cost: 25
+        properties: ["crochetage"]
+        description: "Kit complet pour crocheter les serrures"
+      
+      healer_kit:
+        name: "Kit de soins"
+        type: "outil"
+        weight: 3
+        cost: 5
+        properties: ["soins"]
+        description: "Kit médical pour soigner les blessures"
+
+  consumables:
+    potions:
+      healing_potion:
+        name: "Potion de soins"
+        type: "potion"
+        effect: "2d4+2 PV"
+        weight: 0.5
+        cost: 50
+        properties: ["consommable"]
+        description: "Potion magique qui restaure les points de vie"
+      
+      mana_potion:
+        name: "Potion de mana"
+        type: "potion"
+        effect: "1 emplacement de sort"
+        weight: 0.5
+        cost: 100
+        properties: ["consommable"]
+        description: "Potion qui restaure l'énergie magique"
+    
+    scrolls:
+      scroll_of_fireball:
+        name: "Parchemin de boule de feu"
+        type: "parchemin"
+        effect: "Boule de feu (niveau 3)"
+        weight: 0
+        cost: 150
+        properties: ["consommable", "magique"]
+        description: "Parchemin magique contenant un sort"
+    
+    food:
+      rations:
+        name: "Rations de voyage"
+        type: "nourriture"
+        effect: "1 jour de nourriture"
+        weight: 2
+        cost: 2
+        properties: ["consommable"]
+        description: "Nourriture sèche et conservée pour les voyages"
+
+  magic_items:
+    common:
+      magic_sword:
+        name: "Épée magique"
+        type: "arme magique"
+        bonus: 1
+        weight: 3
+        cost: 2000
+        properties: ["magique", "+1 attaque et dégâts"]
+        description: "Épée enchantée qui brille d'une lueur magique"
+      
+      ring_of_protection:
+        name: "Anneau de protection"
+        type: "anneau magique"
+        bonus: 1
+        weight: 0
+        cost: 1500
+        properties: ["magique", "+1 CA"]
+        description: "Anneau magique qui améliore la classe d'armure"
+    
+    rare:
+      cloak_of_elvenkind:
+        name: "Cape d'elfe"
+        type: "cape magique"
+        bonus: 0
+        weight: 1
+        cost: 5000
+        properties: ["magique", "avantage discrétion"]
+        description: "Cape qui rend son porteur plus discret"
+      
+      boots_of_speed:
+        name: "Bottes de vitesse"
+        type: "bottes magiques"
+        bonus: 0
+        weight: 1
+        cost: 4000
+        properties: ["magique", "vitesse doublée"]
+        description: "Bottes enchantées qui augmentent la vitesse"
+
+  currency:
+    coins:
+      copper:
+        name: "Pièce de cuivre"
+        value: 0.01
+        weight: 0.01
+        description: "Monnaie de base, 100 cuivres = 1 argent"
+      
+      silver:
+        name: "Pièce d'argent"
+        value: 0.1
+        weight: 0.01
+        description: "Monnaie courante, 10 argents = 1 or"
+      
+      gold:
+        name: "Pièce d'or"
+        value: 1
+        weight: 0.01
+        description: "Monnaie de valeur, 1 or = 10 argents"
+      
+      platinum:
+        name: "Pièce de platine"
+        value: 10
+        weight: 0.01
+        description: "Monnaie rare et précieuse, 1 platine = 10 ors"
+
+  containers:
+    bags:
+      backpack:
+        name: "Sac à dos"
+        type: "conteneur"
+        capacity: 30
+        weight: 5
+        cost: 2
+        properties: ["porté"]
+        description: "Sac à dos standard pour transporter l'équipement"
+      
+      pouch:
+        name: "Bourse"
+        type: "conteneur"
+        capacity: 5
+        weight: 1
+        cost: 1
+        properties: ["porté"]
+        description: "Petite bourse pour les objets précieux"
+    
+    chests:
+      chest:
+        name: "Coffre"
+        type: "conteneur"
+        capacity: 100
+        weight: 25
+        cost: 5
+        properties: ["verrouillable"]
+        description: "Coffre en bois pour stocker les objets"
+
+  special:
+    mounts:
+      horse:
+        name: "Cheval"
+        type: "monture"
+        speed: 60
+        weight: 0
+        cost: 75
+        properties: ["monture", "transport"]
+        description: "Cheval de selle standard"
+      
+      warhorse:
+        name: "Cheval de guerre"
+        type: "monture"
+        speed: 60
+        weight: 0
+        cost: 400
+        properties: ["monture", "combat"]
+        description: "Cheval entraîné pour le combat"
+    
+    vehicles:
+      cart:
+        name: "Chariot"
+        type: "véhicule"
+        capacity: 200
+        weight: 0
+        cost: 15
+        properties: ["tiré par cheval"]
+        description: "Chariot simple pour transporter des marchandises"
+      
+      boat:
+        name: "Bateau"
+        type: "véhicule"
+        capacity: 50
+        weight: 0
+        cost: 100
+        properties: ["aquatique"]
+        description: "Petit bateau pour naviguer sur les rivières"

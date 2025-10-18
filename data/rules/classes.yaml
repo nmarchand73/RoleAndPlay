@@ -1,0 +1,359 @@
+classes:
+  warrior:
+    name: "Guerrier"
+    description: "Maître des armes et de la guerre, protecteur des faibles"
+    hit_die: 8
+    primary_attributes: ["strength", "constitution"]
+    saving_throws: ["strength", "constitution"]
+    
+    proficiencies:
+      armor: ["légère", "intermédiaire", "lourde", "boucliers"]
+      weapons: ["armes simples", "armes de guerre"]
+      tools: ["outils d'artisan", "jeux de guerre"]
+      skills: ["athlétisme", "intimidation", "survie"]
+    
+    features:
+      level_1:
+        - name: "Style de combat"
+          description: "Choisir un style de combat spécialisé"
+          options: ["Défense", "Duel", "Arme à deux mains", "Protection"]
+        - name: "Second souffle"
+          description: "Récupération rapide en combat"
+          uses: "1 par repos court"
+          effect: "1d10+1 PV"
+      
+      level_2:
+        - name: "Action supplémentaire"
+          description: "Peut effectuer une action supplémentaire"
+          uses: "1 par repos court"
+      
+      level_3:
+        - name: "Archétype martial"
+          description: "Spécialisation dans un style de combat"
+          options: ["Champion", "Berserker", "Chevalier"]
+    
+    equipment:
+      starting:
+        - "Épée longue OU hache de guerre"
+        - "Bouclier OU arme à deux mains"
+        - "Arc long + 20 flèches"
+        - "Armure de mailles"
+        - "Sac à dos"
+        - "Bourse avec 10 po"
+      
+      class_specific:
+        - "Épée de guerre"
+        - "Hache de guerre"
+        - "Lance"
+        - "Bouclier"
+        - "Armure de plaques"
+
+  mage:
+    name: "Mage"
+    description: "Maître de la magie arcanique, manipulateur des forces mystiques"
+    hit_die: 4
+    primary_attributes: ["intelligence", "wisdom"]
+    saving_throws: ["intelligence", "wisdom"]
+    
+    proficiencies:
+      armor: []
+      weapons: ["dagues", "fléchettes", "frondes", "bâtons", "glaives"]
+      tools: ["alchimie", "calligraphie"]
+      skills: ["arcanes", "histoire", "investigation", "médecine"]
+    
+    features:
+      level_1:
+        - name: "Magie arcanique"
+          description: "Connaissance des sorts arcaniques"
+          spell_slots: 2
+          cantrips: 3
+        - name: "Récupération d'emplacements"
+          description: "Récupération partielle des sorts"
+          uses: "1 par repos long"
+      
+      level_2:
+        - name: "École de magie"
+          description: "Spécialisation dans une école de magie"
+          options: ["Évocation", "Illusion", "Enchantement", "Nécromancie"]
+      
+      level_3:
+        - name: "Sorts de niveau 2"
+          description: "Accès aux sorts de niveau 2"
+          spell_slots: 2
+    
+    spells:
+      cantrips:
+        - "Projectile de feu"
+        - "Main du mage"
+        - "Lumière"
+        - "Prestidigitation"
+      
+      level_1:
+        - "Projectile magique"
+        - "Bouclier"
+        - "Détection de la magie"
+        - "Soins des blessures"
+      
+      level_2:
+        - "Boule de feu"
+        - "Invisibilité"
+        - "Immobilisation de personne"
+      
+      level_3:
+        - "Éclair"
+        - "Vol"
+        - "Dissipation de la magie"
+    
+    equipment:
+      starting:
+        - "Dague"
+        - "Bâton"
+        - "Sac à dos"
+        - "Bourse avec 10 po"
+        - "Grimoire"
+        - "Composants de sorts"
+      
+      class_specific:
+        - "Bâton magique"
+        - "Grimoire de sorts"
+        - "Parchemins de sorts"
+        - "Focaliseur arcanique"
+
+  rogue:
+    name: "Voleur"
+    description: "Maître de la discrétion et de la furtivité, expert en infiltration"
+    hit_die: 6
+    primary_attributes: ["dexterity", "intelligence"]
+    saving_throws: ["dexterity", "intelligence"]
+    
+    proficiencies:
+      armor: ["légère"]
+      weapons: ["armes simples", "épées courtes", "frondes", "arcs courts"]
+      tools: ["outils de voleur", "jeux de hasard"]
+      skills: ["acrobaties", "discrétion", "escamotage", "investigation", "perception", "persuasion"]
+    
+    features:
+      level_1:
+        - name: "Expertise"
+          description: "Double bonus de compétence"
+          skills: 2
+        - name: "Attaque sournoise"
+          description: "Dégâts supplémentaires en furtivité"
+          damage: "1d6"
+        - name: "Argot des voleurs"
+          description: "Langage secret des voleurs"
+      
+      level_2:
+        - name: "Esquive"
+          description: "Réaction pour réduire les dégâts"
+          uses: "1 par tour"
+      
+      level_3:
+        - name: "Archétype de voleur"
+          description: "Spécialisation dans un domaine"
+          options: ["Assassin", "Arcane Trickster", "Thief"]
+    
+    equipment:
+      starting:
+        - "Épée courte"
+        - "Arc court + 20 flèches"
+        - "Armure de cuir"
+        - "Sac à dos"
+        - "Bourse avec 10 po"
+        - "Outils de voleur"
+      
+      class_specific:
+        - "Dagues (2)"
+        - "Outils de voleur"
+        - "Corde de soie"
+        - "Grappin"
+
+  cleric:
+    name: "Clerc"
+    description: "Serviteur divin, guérisseur et protecteur de la foi"
+    hit_die: 6
+    primary_attributes: ["wisdom", "charisma"]
+    saving_throws: ["wisdom", "charisma"]
+    
+    proficiencies:
+      armor: ["légère", "intermédiaire", "boucliers"]
+      weapons: ["armes simples", "armes de guerre"]
+      tools: ["outils d'artisan", "jeux de hasard"]
+      skills: ["histoire", "intuition", "médecine", "persuasion", "religion"]
+    
+    features:
+      level_1:
+        - name: "Magie divine"
+          description: "Connaissance des sorts divins"
+          spell_slots: 2
+          cantrips: 3
+        - name: "Domaine divin"
+          description: "Spécialisation dans un domaine divin"
+          options: ["Guerre", "Vie", "Mort", "Nature"]
+      
+      level_2:
+        - name: "Canalisation de divinité"
+          description: "Pouvoir spécial du domaine"
+          uses: "1 par repos court"
+      
+      level_3:
+        - name: "Sorts de niveau 2"
+          description: "Accès aux sorts de niveau 2"
+          spell_slots: 2
+    
+    spells:
+      cantrips:
+        - "Lumière"
+        - "Résistance"
+        - "Sacré"
+        - "Thaumaturgie"
+      
+      level_1:
+        - "Soins des blessures"
+        - "Bénédiction"
+        - "Malédiction"
+        - "Détection du mal"
+      
+      level_2:
+        - "Guérison de groupe"
+        - "Protection contre le mal"
+        - "Résurrection"
+      
+      level_3:
+        - "Résurrection des morts"
+        - "Dissipation de la magie"
+        - "Protection divine"
+    
+    equipment:
+      starting:
+        - "Masse"
+        - "Bouclier"
+        - "Armure de mailles"
+        - "Sac à dos"
+        - "Bourse avec 10 po"
+        - "Symbole sacré"
+      
+      class_specific:
+        - "Masse de guerre"
+        - "Bouclier sacré"
+        - "Symbole divin"
+        - "Eau bénite"
+
+  ranger:
+    name: "Rôdeur"
+    description: "Garde de la nature, expert en survie et en combat à distance"
+    hit_die: 6
+    primary_attributes: ["dexterity", "wisdom"]
+    saving_throws: ["strength", "dexterity"]
+    
+    proficiencies:
+      armor: ["légère", "intermédiaire", "boucliers"]
+      weapons: ["armes simples", "armes de guerre"]
+      tools: ["outils d'artisan", "jeux de hasard"]
+      skills: ["athlétisme", "dressage d'animaux", "intuition", "investigation", "nature", "perception", "survie"]
+    
+    features:
+      level_1:
+        - name: "Favori ennemi"
+          description: "Bonus contre un type d'ennemi"
+          options: ["Bêtes", "Dragons", "Élémentaires", "Fées", "Fiélons"]
+        - name: "Exploration naturelle"
+          description: "Bonus en survie et nature"
+          skills: ["survie", "nature"]
+      
+      level_2:
+        - name: "Style de combat"
+          description: "Spécialisation en combat"
+          options: ["Archer", "Duel", "Défense", "Protection"]
+        - name: "Sorts de rôdeur"
+          description: "Connaissance des sorts de nature"
+          spell_slots: 2
+      
+      level_3:
+        - name: "Archétype de rôdeur"
+          description: "Spécialisation dans un domaine"
+          options: ["Chasseur", "Garde de la bête", "Gloom Stalker"]
+    
+    spells:
+      level_1:
+        - "Détection de la magie"
+        - "Soins des blessures"
+        - "Bénédiction"
+        - "Résistance"
+      
+      level_2:
+        - "Protection contre le mal"
+        - "Guérison de groupe"
+        - "Résurrection"
+      
+      level_3:
+        - "Résurrection des morts"
+        - "Dissipation de la magie"
+        - "Protection divine"
+    
+    equipment:
+      starting:
+        - "Arc long"
+        - "Flèches (20)"
+        - "Armure de cuir"
+        - "Sac à dos"
+        - "Bourse avec 10 po"
+        - "Outils de survie"
+      
+      class_specific:
+        - "Arc long"
+        - "Flèches (20)"
+        - "Armure de cuir"
+        - "Outils de survie"
+        - "Corde de soie"
+
+# Bonus de maîtrise par niveau
+proficiency_bonus:
+  1: 2
+  2: 2
+  3: 2
+  4: 2
+  5: 3
+  6: 3
+  7: 3
+  8: 3
+  9: 4
+  10: 4
+  11: 4
+  12: 4
+  13: 5
+  14: 5
+  15: 5
+  16: 5
+  17: 6
+  18: 6
+  19: 6
+  20: 6
+
+# Emplacements de sorts par niveau et classe
+spell_slots:
+  warrior:
+    1: {cantrips: 0, level_1: 0, level_2: 0, level_3: 0, level_4: 0, level_5: 0}
+    2: {cantrips: 0, level_1: 0, level_2: 0, level_3: 0, level_4: 0, level_5: 0}
+    3: {cantrips: 0, level_1: 0, level_2: 0, level_3: 0, level_4: 0, level_5: 0}
+  
+  mage:
+    1: {cantrips: 3, level_1: 2, level_2: 0, level_3: 0, level_4: 0, level_5: 0}
+    2: {cantrips: 3, level_1: 3, level_2: 0, level_3: 0, level_4: 0, level_5: 0}
+    3: {cantrips: 3, level_1: 4, level_2: 2, level_3: 0, level_4: 0, level_5: 0}
+    4: {cantrips: 4, level_1: 4, level_2: 3, level_3: 0, level_4: 0, level_5: 0}
+    5: {cantrips: 4, level_1: 4, level_2: 3, level_3: 2, level_4: 0, level_5: 0}
+  
+  cleric:
+    1: {cantrips: 3, level_1: 2, level_2: 0, level_3: 0, level_4: 0, level_5: 0}
+    2: {cantrips: 3, level_1: 3, level_2: 0, level_3: 0, level_4: 0, level_5: 0}
+    3: {cantrips: 3, level_1: 4, level_2: 2, level_3: 0, level_4: 0, level_5: 0}
+    4: {cantrips: 4, level_1: 4, level_2: 3, level_3: 0, level_4: 0, level_5: 0}
+    5: {cantrips: 4, level_1: 4, level_2: 3, level_3: 2, level_4: 0, level_5: 0}
+  
+  ranger:
+    1: {cantrips: 0, level_1: 0, level_2: 0, level_3: 0, level_4: 0, level_5: 0}
+    2: {cantrips: 0, level_1: 2, level_2: 0, level_3: 0, level_4: 0, level_5: 0}
+    3: {cantrips: 0, level_1: 3, level_2: 0, level_3: 0, level_4: 0, level_5: 0}
+    4: {cantrips: 0, level_1: 3, level_2: 0, level_3: 0, level_4: 0, level_5: 0}
+    5: {cantrips: 0, level_1: 4, level_2: 2, level_3: 0, level_4: 0, level_5: 0}

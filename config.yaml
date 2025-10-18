@@ -1,0 +1,22 @@
+game:
+  auto_save_frequency: 5
+  max_history_messages: 50
+  enable_procedural_generation: true
+  
+difficulty:
+  easy: 10
+  medium: 15
+  hard: 20
+  very_hard: 25
+
+ui:
+  theme: dark
+  show_dice_animations: true
+  stream_responses: true
+
+llm:
+  provider: openai  # or anthropic
+  model: gpt-4o-mini  # Meilleur rapport qualité/prix (qualité >= 4)
+  max_tokens: 2000
+  temperature: 0.8
+  timeout: 30

@@ -1,0 +1,213 @@
+# Mécaniques de base de Rôle'N Play
+# Système de résolution et règles fondamentales
+
+core_system:
+  name: "Rôle'N Play"
+  version: "1.0"
+  description: "Système de jeu de rôle médiéval-fantastique"
+
+# Système de résolution
+resolution_system:
+  primary_die: 20  # d20 principal
+  difficulty_classes:
+    easy: 10
+    medium: 15
+    hard: 20
+    very_hard: 25
+    legendary: 30
+  
+  critical_success: 20
+  critical_failure: 1
+  
+  modifier_calculation: "floor((attribute - 10) / 2"
+
+# Attributs
+attributes:
+  strength:
+    name: "Force"
+    description: "Puissance physique et musculaire"
+    affects: ["melee_damage", "carrying_capacity", "athletics"]
+  
+  dexterity:
+    name: "Dextérité"
+    description: "Agilité, réflexes et coordination"
+    affects: ["armor_class", "initiative", "ranged_attacks", "stealth"]
+  
+  constitution:
+    name: "Constitution"
+    description: "Endurance et résistance physique"
+    affects: ["hit_points", "concentration", "resistance"]
+  
+  intelligence:
+    name: "Intelligence"
+    description: "Capacité de raisonnement et mémoire"
+    affects: ["spell_preparation", "knowledge_skills", "investigation"]
+  
+  wisdom:
+    name: "Sagesse"
+    description: "Perception et intuition"
+    affects: ["perception", "insight", "survival", "animal_handling"]
+  
+  charisma:
+    name: "Charisme"
+    description: "Force de personnalité et leadership"
+    affects: ["social_interactions", "spell_casting", "leadership"]
+
+# Classes de personnage
+character_classes:
+  warrior:
+    name: "Guerrier"
+    hit_die: 8
+    primary_attributes: ["strength", "constitution"]
+    skills: ["athletics", "intimidation", "survival"]
+    starting_equipment: ["sword", "shield", "armor"]
+  
+  mage:
+    name: "Mage"
+    hit_die: 4
+    primary_attributes: ["intelligence", "wisdom"]
+    skills: ["arcana", "investigation", "history"]
+    starting_equipment: ["staff", "spellbook", "robes"]
+  
+  rogue:
+    name: "Voleur"
+    hit_die: 6
+    primary_attributes: ["dexterity", "intelligence"]
+    skills: ["stealth", "sleight_of_hand", "investigation"]
+    starting_equipment: ["dagger", "thieves_tools", "leather_armor"]
+  
+  cleric:
+    name: "Clerc"
+    hit_die: 6
+    primary_attributes: ["wisdom", "charisma"]
+    skills: ["religion", "medicine", "insight"]
+    starting_equipment: ["mace", "shield", "holy_symbol"]
+  
+  ranger:
+    name: "Rôdeur"
+    hit_die: 6
+    primary_attributes: ["dexterity", "wisdom"]
+    skills: ["survival", "animal_handling", "nature"]
+    starting_equipment: ["bow", "arrows", "leather_armor"]
+
+# Combat
+combat_rules:
+  initiative:
+    calculation: "d20 + dexterity_modifier"
+    order: "highest_first"
+  
+  attack_roll:
+    calculation: "d20 + ability_modifier + proficiency_bonus"
+    critical_hit: 20
+    critical_miss: 1
+  
+  damage:
+    base_weapon: "weapon_damage + ability_modifier"
+    critical_multiplier: 2
+  
+  armor_class:
+    base: 10
+    calculation: "10 + dexterity_modifier + armor_bonus + shield_bonus"
+  
+  hit_points:
+    level_1: "class_hit_die + constitution_modifier"
+    level_up: "class_hit_die + constitution_modifier"
+
+# Magie
+magic_system:
+  spell_levels: 9
+  spell_slots:
+    level_1: [2, 3, 4, 4, 4, 4, 4, 4, 4]
+    level_2: [0, 0, 2, 3, 3, 3, 3, 3, 3]
+    level_3: [0, 0, 0, 0, 2, 2, 2, 2, 2]
+  
+  spell_casting:
+    ability: "varies_by_class"
+    save_dc: "8 + proficiency_bonus + spellcasting_ability_modifier"
+    attack_bonus: "proficiency_bonus + spellcasting_ability_modifier"
+
+# Compétences
+skills:
+  athletics:
+    attribute: "strength"
+    description: "Force physique, escalade, saut"
+  
+  acrobatics:
+    attribute: "dexterity"
+    description: "Équilibre, acrobaties, esquive"
+  
+  stealth:
+    attribute: "dexterity"
+    description: "Discrétion, camouflage, furtivité"
+  
+  arcana:
+    attribute: "intelligence"
+    description: "Connaissance magique, objets magiques"
+  
+  history:
+    attribute: "intelligence"
+    description: "Événements passés, légendes, cultures"
+  
+  investigation:
+    attribute: "intelligence"
+    description: "Analyse, recherche, déduction"
+  
+  nature:
+    attribute: "intelligence"
+    description: "Animaux, plantes, environnement naturel"
+  
+  religion:
+    attribute: "intelligence"
+    description: "Dieux, rituels, symboles religieux"
+  
+  animal_handling:
+    attribute: "wisdom"
+    description: "Interaction avec les animaux"
+  
+  insight:
+    attribute: "wisdom"
+    description: "Lecture des intentions, détection des mensonges"
+  
+  medicine:
+    attribute: "wisdom"
+    description: "Diagnostic, premiers secours, anatomie"
+  
+  perception:
+    attribute: "wisdom"
+    description: "Vigilance, détection, observation"
+  
+  survival:
+    attribute: "wisdom"
+    description: "Orientation, pistage, survie en nature"
+  
+  deception:
+    attribute: "charisma"
+    description: "Mensonge, bluff, dissimulation"
+  
+  intimidation:
+    attribute: "charisma"
+    description: "Menace, coercition, domination"
+  
+  performance:
+    attribute: "charisma"
+    description: "Art, spectacle, divertissement"
+  
+  persuasion:
+    attribute: "charisma"
+    description: "Négociation, diplomatie, influence"
+
+# Progression
+progression:
+  experience_points:
+    level_1: 0
+    level_2: 300
+    level_3: 900
+    level_4: 2700
+    level_5: 6500
+  
+  proficiency_bonus:
+    level_1_4: 2
+    level_5_8: 3
+    level_9_12: 4
+    level_13_16: 5
+    level_17_20: 6

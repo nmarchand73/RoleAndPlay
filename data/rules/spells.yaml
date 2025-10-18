@@ -1,0 +1,285 @@
+spells:
+  schools:
+    evocation:
+      name: "Évocation"
+      description: "Magie de l'énergie brute et des dégâts"
+      color: "rouge"
+      examples: ["boule de feu", "éclair", "cône de froid"]
+    
+    illusion:
+      name: "Illusion"
+      description: "Magie de la tromperie et des apparences"
+      color: "violet"
+      examples: ["invisibilité", "image mineure", "hallucination"]
+    
+    enchantment:
+      name: "Enchantement"
+      description: "Magie de l'influence mentale"
+      color: "rose"
+      examples: ["charme personne", "suggestion", "domination"]
+    
+    necromancy:
+      name: "Nécromancie"
+      description: "Magie de la mort et des mort-vivants"
+      color: "noir"
+      examples: ["animation des morts", "rayon de nécrose", "résurrection"]
+    
+    divination:
+      name: "Divination"
+      description: "Magie de la voyance et de la prédiction"
+      color: "bleu"
+      examples: ["détection de la magie", "voyance", "prédiction"]
+    
+    abjuration:
+      name: "Abjuration"
+      description: "Magie de la protection et du bannissement"
+      color: "blanc"
+      examples: ["bouclier", "dissipation de la magie", "protection contre le mal"]
+    
+    transmutation:
+      name: "Transmutation"
+      description: "Magie de la transformation"
+      color: "vert"
+      examples: ["polymorphie", "vol", "transmutation de la pierre"]
+    
+    conjuration:
+      name: "Invocation"
+      description: "Magie de l'appel d'entités"
+      color: "orange"
+      examples: ["invocation d'allié", "téléportation", "portail"]
+
+  cantrips:
+    level_0:
+      fire_bolt:
+        name: "Projectile de feu"
+        school: "évocation"
+        level: 0
+        casting_time: "1 action"
+        range: "36 mètres"
+        components: ["verbale", "somatique"]
+        duration: "instantané"
+        description: "Lance un projectile de feu qui inflige 1d10 dégâts de feu"
+        damage: "1d10"
+        damage_type: "feu"
+        properties: ["attaque à distance"]
+      
+      mage_hand:
+        name: "Main du mage"
+        school: "invocation"
+        level: 0
+        casting_time: "1 action"
+        range: "9 mètres"
+        components: ["verbale", "somatique"]
+        duration: "1 minute"
+        description: "Crée une main invisible qui peut manipuler des objets légers"
+        properties: ["main invisible", "manipulation d'objets"]
+      
+      light:
+        name: "Lumière"
+        school: "évocation"
+        level: 0
+        casting_time: "1 action"
+        range: "toucher"
+        components: ["verbale", "somatique", "matérielle"]
+        duration: "1 heure"
+        description: "Crée une lumière brillante sur un objet"
+        properties: ["éclairage", "annule les ténèbres"]
+      
+      prestidigitation:
+        name: "Prestidigitation"
+        school: "transmutation"
+        level: 0
+        casting_time: "1 action"
+        range: "3 mètres"
+        components: ["verbale", "somatique"]
+        duration: "jusqu'à 1 heure"
+        description: "Effectue des tours de magie mineurs"
+        properties: ["effets mineurs", "polyvalent"]
+
+  level_1:
+    magic_missile:
+      name: "Projectile magique"
+      school: "évocation"
+      level: 1
+      casting_time: "1 action"
+      range: "36 mètres"
+      components: ["verbale", "somatique"]
+      duration: "instantané"
+      description: "Lance trois projectiles magiques qui touchent automatiquement"
+      damage: "1d4+1 par projectile"
+      damage_type: "force"
+      properties: ["toujours touché", "ne peut pas rater"]
+    
+    cure_wounds:
+      name: "Soins des blessures"
+      school: "évocation"
+      level: 1
+      casting_time: "1 action"
+      range: "toucher"
+      components: ["verbale", "somatique"]
+      duration: "instantané"
+      description: "Restaure 1d8+1 points de vie à une créature"
+      healing: "1d8+1"
+      properties: ["soins", "toucher"]
+    
+    detect_magic:
+      name: "Détection de la magie"
+      school: "divination"
+      level: 1
+      casting_time: "1 action"
+      range: "soi-même"
+      components: ["verbale", "somatique"]
+      duration: "concentration, jusqu'à 10 minutes"
+      description: "Détecte la présence de magie dans un rayon de 9 mètres"
+      properties: ["détection", "concentration"]
+    
+    shield:
+      name: "Bouclier"
+      school: "abjuration"
+      level: 1
+      casting_time: "1 réaction"
+      range: "soi-même"
+      components: ["verbale", "somatique"]
+      duration: "1 round"
+      description: "Gagne +5 à la classe d'armure jusqu'au début du prochain tour"
+      ac_bonus: 5
+      properties: ["réaction", "protection"]
+
+  level_2:
+    fireball:
+      name: "Boule de feu"
+      school: "évocation"
+      level: 2
+      casting_time: "1 action"
+      range: "45 mètres"
+      components: ["verbale", "somatique", "matérielle"]
+      duration: "instantané"
+      description: "Explosion de feu dans un rayon de 6 mètres"
+      damage: "8d6"
+      damage_type: "feu"
+      properties: ["zone d'effet", "explosion"]
+    
+    invisibility:
+      name: "Invisibilité"
+      school: "illusion"
+      level: 2
+      casting_time: "1 action"
+      range: "toucher"
+      components: ["verbale", "somatique", "matérielle"]
+      duration: "concentration, jusqu'à 1 heure"
+      description: "Rend une créature invisible"
+      properties: ["invisibilité", "concentration"]
+    
+    hold_person:
+      name: "Immobilisation de personne"
+      school: "enchantement"
+      level: 2
+      casting_time: "1 action"
+      range: "18 mètres"
+      components: ["verbale", "somatique", "matérielle"]
+      duration: "concentration, jusqu'à 1 minute"
+      description: "Immobilise une créature humanoïde"
+      properties: ["paralysie", "concentration", "jet de sauvegarde"]
+
+  level_3:
+    lightning_bolt:
+      name: "Éclair"
+      school: "évocation"
+      level: 3
+      casting_time: "1 action"
+      range: "soi-même"
+      components: ["verbale", "somatique", "matérielle"]
+      duration: "instantané"
+      description: "Lance un éclair en ligne de 30 mètres"
+      damage: "8d6"
+      damage_type: "foudre"
+      properties: ["ligne", "éclair"]
+    
+    fly:
+      name: "Vol"
+      school: "transmutation"
+      level: 3
+      casting_time: "1 action"
+      range: "toucher"
+      components: ["verbale", "somatique", "matérielle"]
+      duration: "concentration, jusqu'à 10 minutes"
+      description: "Permet à une créature de voler"
+      properties: ["vol", "concentration", "vitesse de vol 18 mètres"]
+
+  spell_slots:
+    by_level:
+      1:
+        cantrips: 3
+        level_1: 2
+        level_2: 0
+        level_3: 0
+        level_4: 0
+        level_5: 0
+      2:
+        cantrips: 3
+        level_1: 3
+        level_2: 0
+        level_3: 0
+        level_4: 0
+        level_5: 0
+      3:
+        cantrips: 3
+        level_1: 4
+        level_2: 2
+        level_3: 0
+        level_4: 0
+        level_5: 0
+      4:
+        cantrips: 4
+        level_1: 4
+        level_2: 3
+        level_3: 0
+        level_4: 0
+        level_5: 0
+      5:
+        cantrips: 4
+        level_1: 4
+        level_2: 3
+        level_3: 2
+        level_4: 0
+        level_5: 0
+
+  components:
+    verbal:
+      name: "Composante verbale"
+      description: "Le sort nécessite des paroles magiques"
+      requirement: "Le lanceur doit pouvoir parler"
+    
+    somatic:
+      name: "Composante somatique"
+      description: "Le sort nécessite des gestes magiques"
+      requirement: "Le lanceur doit avoir une main libre"
+    
+    material:
+      name: "Composante matérielle"
+      description: "Le sort nécessite des composants matériels"
+      requirement: "Le lanceur doit tenir les composants"
+    
+    focus:
+      name: "Focaliseur"
+      description: "Le sort nécessite un objet focaliseur"
+      requirement: "Le lanceur doit tenir le focaliseur"
+
+  casting:
+    concentration:
+      name: "Concentration"
+      description: "Le sort nécessite de maintenir sa concentration"
+      rules: "Un seul sort de concentration à la fois"
+      interruption: "Dégâts peuvent interrompre la concentration"
+    
+    ritual:
+      name: "Rituel"
+      description: "Le sort peut être lancé comme rituel"
+      casting_time: "10 minutes de plus"
+      components: "Pas de composante verbale"
+    
+    upcasting:
+      name: "Sur-lancement"
+      description: "Utiliser un emplacement de sort de niveau supérieur"
+      effect: "Augmente généralement les dégâts ou la durée"
+      example: "Boule de feu niveau 4 : 9d6 dégâts au lieu de 8d6"

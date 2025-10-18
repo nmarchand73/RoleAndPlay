@@ -1,0 +1,695 @@
+# Règles unifiées de Rôle'N Play
+# Système complet pour le moteur de jeu
+
+game_system:
+  name: "Rôle'N Play"
+  version: "1.0"
+  universe: "Pangée"
+  description: "Système de jeu de rôle médiéval-fantastique"
+
+# === SYSTÈME DE RÉSOLUTION ===
+resolution:
+  primary_die: 20
+  difficulty_classes:
+    easy: 10
+    medium: 15
+    hard: 20
+    very_hard: 25
+    legendary: 30
+  
+  critical_success: 20
+  critical_failure: 1
+  modifier_calculation: "floor((attribute - 10) / 2)"
+
+# === ATTRIBUTS ===
+attributes:
+  strength:
+    name: "Force"
+    description: "Puissance physique et musculaire"
+    affects: ["melee_damage", "carrying_capacity", "athletics"]
+  
+  dexterity:
+    name: "Dextérité"
+    description: "Agilité, réflexes et coordination"
+    affects: ["armor_class", "initiative", "ranged_attacks", "stealth"]
+  
+  constitution:
+    name: "Constitution"
+    description: "Endurance et résistance physique"
+    affects: ["hit_points", "concentration", "resistance"]
+  
+  intelligence:
+    name: "Intelligence"
+    description: "Capacité de raisonnement et mémoire"
+    affects: ["spell_preparation", "knowledge_skills", "investigation"]
+  
+  wisdom:
+    name: "Sagesse"
+    description: "Perception et intuition"
+    affects: ["perception", "insight", "survival", "animal_handling"]
+  
+  charisma:
+    name: "Charisme"
+    description: "Force de personnalité et leadership"
+    affects: ["social_interactions", "spell_casting", "leadership"]
+
+# === RACES ===
+races:
+  human:
+    name: "Humain"
+    description: "Race adaptable et ambitieuse"
+    attributes_bonus: {all: 1}
+    traits: ["Versatilité", "Esprit d'aventure", "Adaptabilité"]
+    size: "Moyen"
+    speed: 9
+    languages: ["Commun", "Langue régionale"]
+  
+  elf:
+    name: "Elfe"
+    description: "Race ancienne liée à la magie et la nature"
+    attributes_bonus: {dexterity: 2, intelligence: 1}
+    traits: ["Vision dans le noir", "Sens aiguisés", "Résistance au charme", "Transe"]
+    size: "Moyen"
+    speed: 9
+    languages: ["Commun", "Elfique"]
+  
+  dwarf:
+    name: "Nain"
+    description: "Race robuste, maître de la forge"
+    attributes_bonus: {constitution: 2, strength: 1}
+    traits: ["Vision dans le noir", "Résistance naine", "Connaissance de la pierre", "Robustesse"]
+    size: "Petit"
+    speed: 7.5
+    languages: ["Commun", "Nain"]
+  
+  orc:
+    name: "Orc"
+    description: "Race guerrière et fière"
+    attributes_bonus: {strength: 2, constitution: 1}
+    traits: ["Vision dans le noir", "Intimidation naturelle", "Résistance au combat", "Fureur de bataille"]
+    size: "Moyen"
+    speed: 9
+    languages: ["Commun", "Orc"]
+  
+  halfling:
+    name: "Halfelin"
+    description: "Petite race courageuse et optimiste"
+    attributes_bonus: {dexterity: 2, charisma: 1}
+    traits: ["Chance", "Courage", "Agilité", "Discrétion"]
+    size: "Petit"
+    speed: 7.5
+    languages: ["Commun", "Halfelin"]
+
+# === CLASSES ===
+classes:
+  warrior:
+    name: "Guerrier"
+    description: "Maître des armes et de la guerre"
+    hit_die: 8
+    primary_attributes: ["strength", "constitution"]
+    saving_throws: ["strength", "constitution"]
+    proficiencies:
+      armor: ["légère", "intermédiaire", "lourde", "boucliers"]
+      weapons: ["armes simples", "armes de guerre"]
+      skills: ["athletics", "intimidation", "survie"]
+    features:
+      level_1: ["Style de combat", "Second souffle"]
+      level_2: ["Action supplémentaire"]
+      level_3: ["Archétype martial"]
+  
+  mage:
+    name: "Mage"
+    description: "Maître de la magie arcanique"
+    hit_die: 4
+    primary_attributes: ["intelligence", "wisdom"]
+    saving_throws: ["intelligence", "wisdom"]
+    proficiencies:
+      armor: []
+      weapons: ["dagues", "fléchettes", "frondes", "bâtons"]
+      skills: ["arcanes", "histoire", "investigation", "médecine"]
+    features:
+      level_1: ["Magie arcanique", "Récupération d'emplacements"]
+      level_2: ["École de magie"]
+      level_3: ["Sorts de niveau 2"]
+  
+  rogue:
+    name: "Voleur"
+    description: "Maître de la discrétion et de la furtivité"
+    hit_die: 6
+    primary_attributes: ["dexterity", "intelligence"]
+    saving_throws: ["dexterity", "intelligence"]
+    proficiencies:
+      armor: ["légère"]
+      weapons: ["armes simples", "épées courtes", "frondes", "arcs courts"]
+      skills: ["acrobaties", "discrétion", "escamotage", "investigation", "perception", "persuasion"]
+    features:
+      level_1: ["Expertise", "Attaque sournoise", "Argot des voleurs"]
+      level_2: ["Esquive"]
+      level_3: ["Archétype de voleur"]
+  
+  cleric:
+    name: "Clerc"
+    description: "Serviteur divin, guérisseur et protecteur"
+    hit_die: 6
+    primary_attributes: ["wisdom", "charisma"]
+    saving_throws: ["wisdom", "charisma"]
+    proficiencies:
+      armor: ["légère", "intermédiaire", "boucliers"]
+      weapons: ["armes simples", "armes de guerre"]
+      skills: ["histoire", "intuition", "médecine", "persuasion", "religion"]
+    features:
+      level_1: ["Magie divine", "Domaine divin"]
+      level_2: ["Canalisation de divinité"]
+      level_3: ["Sorts de niveau 2"]
+  
+  ranger:
+    name: "Rôdeur"
+    description: "Garde de la nature, expert en survie"
+    hit_die: 6
+    primary_attributes: ["dexterity", "wisdom"]
+    saving_throws: ["strength", "dexterity"]
+    proficiencies:
+      armor: ["légère", "intermédiaire", "boucliers"]
+      weapons: ["armes simples", "armes de guerre"]
+      skills: ["athlétisme", "dressage d'animaux", "intuition", "investigation", "nature", "perception", "survie"]
+    features:
+      level_1: ["Favori ennemi", "Exploration naturelle"]
+      level_2: ["Style de combat", "Sorts de rôdeur"]
+      level_3: ["Archétype de rôdeur"]
+
+# === COMPÉTENCES ===
+skills:
+  athletics:
+    attribute: "strength"
+    description: "Force physique, escalade, saut"
+  
+  acrobatics:
+    attribute: "dexterity"
+    description: "Équilibre, acrobaties, esquive"
+  
+  stealth:
+    attribute: "dexterity"
+    description: "Discrétion, camouflage, furtivité"
+  
+  arcana:
+    attribute: "intelligence"
+    description: "Connaissance magique, objets magiques"
+  
+  history:
+    attribute: "intelligence"
+    description: "Événements passés, légendes, cultures"
+  
+  investigation:
+    attribute: "intelligence"
+    description: "Analyse, recherche, déduction"
+  
+  nature:
+    attribute: "intelligence"
+    description: "Animaux, plantes, environnement naturel"
+  
+  religion:
+    attribute: "intelligence"
+    description: "Dieux, rituels, symboles religieux"
+  
+  animal_handling:
+    attribute: "wisdom"
+    description: "Interaction avec les animaux"
+  
+  insight:
+    attribute: "wisdom"
+    description: "Lecture des intentions, détection des mensonges"
+  
+  medicine:
+    attribute: "wisdom"
+    description: "Diagnostic, premiers secours, anatomie"
+  
+  perception:
+    attribute: "wisdom"
+    description: "Vigilance, détection, observation"
+  
+  survival:
+    attribute: "wisdom"
+    description: "Orientation, pistage, survie en nature"
+  
+  deception:
+    attribute: "charisma"
+    description: "Mensonge, bluff, dissimulation"
+  
+  intimidation:
+    attribute: "charisma"
+    description: "Menace, coercition, domination"
+  
+  performance:
+    attribute: "charisma"
+    description: "Art, spectacle, divertissement"
+  
+  persuasion:
+    attribute: "charisma"
+    description: "Négociation, diplomatie, influence"
+
+# === COMBAT ===
+combat:
+  initiative:
+    calculation: "d20 + dexterity_modifier"
+    order: "highest_first"
+  
+  attack_roll:
+    calculation: "d20 + ability_modifier + proficiency_bonus"
+    critical_hit: 20
+    critical_miss: 1
+  
+  damage:
+    base_weapon: "weapon_damage + ability_modifier"
+    critical_multiplier: 2
+    types: ["slashing", "piercing", "bludgeoning", "fire", "cold", "lightning", "acid", "poison", "psychic", "force"]
+  
+  armor_class:
+    base: 10
+    calculation: "10 + dexterity_modifier + armor_bonus + shield_bonus"
+  
+  hit_points:
+    level_1: "class_hit_die + constitution_modifier"
+    level_up: "class_hit_die + constitution_modifier"
+  
+  actions:
+    attack: "Make a weapon attack"
+    dodge: "Impose disadvantage on attacks against you"
+    parry: "Reduce incoming damage"
+    disengage: "Move without provoking opportunity attacks"
+    dash: "Double movement speed"
+    help: "Give advantage to ally"
+    hide: "Attempt to become hidden"
+    search: "Look for something specific"
+    use_object: "Interact with an object"
+    cast_spell: "Cast a spell"
+    ready: "Prepare an action for later"
+
+# === MAGIE ===
+magic:
+  spell_levels: 9
+  spell_slots:
+    level_1: [2, 3, 4, 4, 4, 4, 4, 4, 4]
+    level_2: [0, 0, 2, 3, 3, 3, 3, 3, 3]
+    level_3: [0, 0, 0, 0, 2, 2, 2, 2, 2]
+  
+  spell_casting:
+    ability: "varies_by_class"
+    save_dc: "8 + proficiency_bonus + spellcasting_ability_modifier"
+    attack_bonus: "proficiency_bonus + spellcasting_ability_modifier"
+  
+  schools:
+    evocation: "Énergie et dégâts"
+    illusion: "Tromperie et apparences"
+    enchantment: "Influence mentale"
+    necromancy: "Mort et mort-vivants"
+    divination: "Information et prédiction"
+    abjuration: "Protection et bannissement"
+    transmutation: "Transformation"
+    conjuration: "Invocation et téléportation"
+  
+  components:
+    verbal: "Paroles magiques"
+    somatic: "Gestes magiques"
+    material: "Composants matériels"
+    focus: "Objet focaliseur"
+
+# === SORTS ===
+spells:
+  cantrips:
+    fire_bolt:
+      name: "Projectile de feu"
+      school: "évocation"
+      level: 0
+      damage: "1d10"
+      damage_type: "feu"
+      range: "36 mètres"
+    
+    mage_hand:
+      name: "Main du mage"
+      school: "invocation"
+      level: 0
+      range: "9 mètres"
+      duration: "1 minute"
+    
+    light:
+      name: "Lumière"
+      school: "évocation"
+      level: 0
+      range: "toucher"
+      duration: "1 heure"
+    
+    prestidigitation:
+      name: "Prestidigitation"
+      school: "transmutation"
+      level: 0
+      range: "3 mètres"
+      duration: "jusqu'à 1 heure"
+  
+  level_1:
+    magic_missile:
+      name: "Projectile magique"
+      school: "évocation"
+      level: 1
+      damage: "1d4+1 par projectile"
+      damage_type: "force"
+      range: "36 mètres"
+    
+    cure_wounds:
+      name: "Soins des blessures"
+      school: "évocation"
+      level: 1
+      healing: "1d8+1"
+      range: "toucher"
+    
+    detect_magic:
+      name: "Détection de la magie"
+      school: "divination"
+      level: 1
+      range: "soi-même"
+      duration: "concentration, jusqu'à 10 minutes"
+    
+    shield:
+      name: "Bouclier"
+      school: "abjuration"
+      level: 1
+      ac_bonus: 5
+      duration: "1 round"
+  
+  level_2:
+    fireball:
+      name: "Boule de feu"
+      school: "évocation"
+      level: 2
+      damage: "8d6"
+      damage_type: "feu"
+      range: "45 mètres"
+    
+    invisibility:
+      name: "Invisibilité"
+      school: "illusion"
+      level: 2
+      range: "toucher"
+      duration: "concentration, jusqu'à 1 heure"
+    
+    hold_person:
+      name: "Immobilisation de personne"
+      school: "enchantment"
+      level: 2
+      range: "18 mètres"
+      duration: "concentration, jusqu'à 1 minute"
+
+# === ÉQUIPEMENT ===
+equipment:
+  weapons:
+    sword:
+      name: "Épée"
+      type: "arme de mêlée"
+      damage: "1d8"
+      damage_type: "tranchant"
+      weight: 3
+      cost: 15
+      properties: ["polyvalente"]
+    
+    dagger:
+      name: "Dague"
+      type: "arme de mêlée"
+      damage: "1d4"
+      damage_type: "perforant"
+      weight: 1
+      cost: 2
+      properties: ["finesse", "lancer", "légère"]
+    
+    bow:
+      name: "Arc"
+      type: "arme à distance"
+      damage: "1d8"
+      damage_type: "perforant"
+      weight: 2
+      cost: 25
+      properties: ["munitions", "deux mains"]
+  
+  armor:
+    leather:
+      name: "Armure de cuir"
+      type: "armure légère"
+      ac_bonus: 1
+      weight: 10
+      cost: 10
+    
+    chain_mail:
+      name: "Cotte de mailles"
+      type: "armure lourde"
+      ac_bonus: 4
+      weight: 55
+      cost: 75
+    
+    plate:
+      name: "Armure de plaques"
+      type: "armure lourde"
+      ac_bonus: 6
+      weight: 65
+      cost: 1500
+  
+  shields:
+    shield:
+      name: "Bouclier"
+      type: "bouclier"
+      ac_bonus: 2
+      weight: 6
+      cost: 10
+  
+  tools:
+    rope:
+      name: "Corde de chanvre"
+      type: "outil"
+      weight: 10
+      cost: 2
+    
+    torch:
+      name: "Torche"
+      type: "outil"
+      weight: 1
+      cost: 1
+      properties: ["éclairage"]
+    
+    lockpicks:
+      name: "Outils de voleur"
+      type: "outil"
+      weight: 1
+      cost: 25
+      properties: ["crochetage"]
+  
+  consumables:
+    healing_potion:
+      name: "Potion de soins"
+      type: "potion"
+      effect: "2d4+2 PV"
+      weight: 0.5
+      cost: 50
+      properties: ["consommable"]
+    
+    rations:
+      name: "Rations de voyage"
+      type: "nourriture"
+      effect: "1 jour de nourriture"
+      weight: 2
+      cost: 2
+      properties: ["consommable"]
+  
+  currency:
+    copper: {name: "Pièce de cuivre", value: 0.01, weight: 0.01}
+    silver: {name: "Pièce d'argent", value: 0.1, weight: 0.01}
+    gold: {name: "Pièce d'or", value: 1, weight: 0.01}
+    platinum: {name: "Pièce de platine", value: 10, weight: 0.01}
+
+# === PROGRESSION ===
+progression:
+  experience_points:
+    level_1: 0
+    level_2: 300
+    level_3: 900
+    level_4: 2700
+    level_5: 6500
+    level_6: 14000
+    level_7: 23000
+    level_8: 34000
+    level_9: 48000
+    level_10: 64000
+    level_11: 85000
+    level_12: 100000
+    level_13: 120000
+    level_14: 140000
+    level_15: 165000
+    level_16: 195000
+    level_17: 225000
+    level_18: 265000
+    level_19: 305000
+    level_20: 355000
+  
+  proficiency_bonus:
+    1: 2
+    2: 2
+    3: 2
+    4: 2
+    5: 3
+    6: 3
+    7: 3
+    8: 3
+    9: 4
+    10: 4
+    11: 4
+    12: 4
+    13: 5
+    14: 5
+    15: 5
+    16: 5
+    17: 6
+    18: 6
+    19: 6
+    20: 6
+  
+  ability_score_improvement:
+    levels: [4, 8, 12, 16, 19]
+    options: ["+2 to one ability", "+1 to two abilities", "Feat"]
+
+# === MONSTRES ===
+monsters:
+  goblin:
+    name: "Gobelin"
+    type: "humanoïde"
+    size: "Petit"
+    hit_points: 7
+    armor_class: 15
+    speed: 9
+    attributes: {strength: 8, dexterity: 14, constitution: 10, intelligence: 10, wisdom: 8, charisma: 8}
+    attacks: ["Épée courte", "Arc court"]
+    challenge_rating: 0.25
+    experience: 25
+  
+  orc:
+    name: "Orc"
+    type: "humanoïde"
+    size: "Moyen"
+    hit_points: 15
+    armor_class: 13
+    speed: 9
+    attributes: {strength: 16, dexterity: 12, constitution: 16, intelligence: 7, wisdom: 11, charisma: 10}
+    attacks: ["Gourdin", "Javelot"]
+    challenge_rating: 0.5
+    experience: 100
+  
+  dragon:
+    name: "Dragon"
+    type: "dragon"
+    size: "Grand"
+    hit_points: 200
+    armor_class: 18
+    speed: 9
+    attributes: {strength: 23, dexterity: 10, constitution: 21, intelligence: 14, wisdom: 13, charisma: 17}
+    attacks: ["Morsure", "Griffes", "Souffle de feu"]
+    challenge_rating: 10
+    experience: 5900
+
+# === LIEUX ===
+locations:
+  capital_royale:
+    name: "Capitale Royale"
+    type: "ville"
+    description: "Capitale du royaume, centre politique et commercial"
+    population: 50000
+    notable_locations: ["Palais royal", "Grande taverne", "Marché central", "Temple"]
+    factions: ["Garde royale", "Guilde des marchands", "Culte du soleil"]
+  
+  foret_argent:
+    name: "Forêt d'Argent"
+    type: "forêt"
+    description: "Ancienne forêt elfique, mystérieuse et magique"
+    population: 5000
+    notable_locations: ["Cité elfique", "Arbre millénaire", "Ruines anciennes"]
+    factions: ["Gardiens elfiques", "Druides", "Créatures magiques"]
+  
+  montagnes_nord:
+    name: "Montagnes du Nord"
+    type: "montagne"
+    description: "Terres naines, riches en minerais et forteresses"
+    population: 10000
+    notable_locations: ["Forteresse naine", "Mines", "Temple de la forge"]
+    factions: ["Clans nains", "Guerriers de la montagne", "Forgerons"]
+
+# === FACTIONS ===
+factions:
+  garde_royale:
+    name: "Garde Royale"
+    type: "militaire"
+    description: "Force militaire loyale au roi"
+    alignment: "Loyal Bon"
+    goals: ["Protéger le royaume", "Maintenir l'ordre", "Servir la couronne"]
+    members: ["Capitaine", "Lieutenants", "Soldats", "Éclaireurs"]
+  
+  guilde_mages:
+    name: "Guilde des Mages"
+    type: "magique"
+    description: "Organisation de magiciens et chercheurs"
+    alignment: "Neutre"
+    goals: ["Recherche magique", "Protéger les secrets", "Formation des apprentis"]
+    members: ["Archimage", "Mages", "Apprentis", "Gardiens"]
+  
+  ombres_chaos:
+    name: "Les Ombres du Chaos"
+    type: "criminel"
+    description: "Secte maléfique cherchant à semer le désordre"
+    alignment: "Chaotique Mauvais"
+    goals: ["Détruire l'ordre", "Libérer les démons", "Régner par la terreur"]
+    members: ["Culte", "Assassins", "Démons", "Possédés"]
+
+# === QUÊTES ===
+quests:
+  debut_aventure:
+    name: "Début d'Aventure"
+    type: "introduction"
+    description: "Première quête pour nouveaux aventuriers"
+    objectives: ["Explorer la taverne", "Rencontrer des PNJ", "Obtenir des informations"]
+    rewards: ["Expérience", "Équipement de base", "Contacts"]
+    difficulty: "Facile"
+  
+  gobelins_village:
+    name: "Gobelins du Village"
+    type: "combat"
+    description: "Village attaqué par des gobelins"
+    objectives: ["Défendre le village", "Éliminer les gobelins", "Sauver les otages"]
+    rewards: ["Expérience", "Trésor", "Reconnaissance"]
+    difficulty: "Moyen"
+  
+  artefact_ancien:
+    name: "L'Artifact Ancien"
+    type: "exploration"
+    description: "Recherche d'un artefact magique perdu"
+    objectives: ["Trouver l'artefact", "Surmonter les pièges", "Retourner l'artefact"]
+    rewards: ["Expérience", "Artéfact magique", "Connaissance"]
+    difficulty: "Difficile"
+
+# === ÉVÉNEMENTS ===
+events:
+  guerre_trois_couronnes:
+    name: "Guerre des Trois Couronnes"
+    type: "conflit"
+    description: "Guerre civile entre trois royaumes"
+    impact: "Instabilité politique, opportunités d'aventure"
+    duration: "En cours"
+    factions_involved: ["Royaume du Nord", "Royaume du Sud", "Royaume de l'Est"]
+  
+  eclipse_solaire:
+    name: "Éclipse Solaire"
+    type: "phénomène"
+    description: "Éclipse solaire qui affecte la magie"
+    impact: "Magie affaiblie, créatures nocturnes actives"
+    duration: "1 jour"
+    frequency: "Rare"
+  
+  festival_automne:
+    name: "Festival d'Automne"
+    type: "célébration"
+    description: "Grande fête annuelle dans la capitale"
+    impact: "Marchands nombreux, divertissements, opportunités"
+    duration: "1 semaine"
+    frequency: "Annuel"

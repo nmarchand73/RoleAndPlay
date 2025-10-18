@@ -1,0 +1,243 @@
+# Races jouables dans l'univers de Pangée
+# Traits raciaux et caractéristiques
+
+races:
+  human:
+    name: "Humain"
+    description: "Race la plus commune et adaptable de Pangée"
+    lifespan: "80-100 ans"
+    size: "Moyen (1,50m - 1,80m)"
+    speed: "9 mètres"
+    
+    traits:
+      - name: "Versatilité"
+        description: "+1 à tous les attributs"
+        mechanical_effect: "Tous les attributs +1"
+      
+      - name: "Esprit d'aventure"
+        description: "Bonus à l'expérience"
+        mechanical_effect: "+10% d'XP gagné"
+      
+      - name: "Adaptabilité"
+        description: "Apprentissage rapide"
+        mechanical_effect: "Double points de compétence"
+    
+    cultural_info:
+      homeland: "Plaines Centrales"
+      society: "Diversifiée, ouverte au commerce"
+      values: ["Ambition", "Innovation", "Commerce"]
+      languages: ["Commun", "Langue régionale"]
+    
+    starting_equipment:
+      - "Vêtements de voyage"
+      - "Bourse avec 10 pièces d'or"
+      - "Arme simple"
+      - "Outils de métier"
+
+  elf:
+    name: "Elfe"
+    description: "Race ancienne et mystérieuse, liée à la magie et à la nature"
+    lifespan: "700-1000 ans"
+    size: "Moyen (1,60m - 1,90m)"
+    speed: "9 mètres"
+    
+    traits:
+      - name: "Vision dans le noir"
+        description: "Peut voir dans l'obscurité"
+        mechanical_effect: "Vision dans le noir 18m"
+      
+      - name: "Sens aiguisés"
+        description: "Perception et investigation améliorées"
+        mechanical_effect: "+2 Perception, +2 Investigation"
+      
+      - name: "Résistance au charme"
+        description: "Résistant aux effets mentaux"
+        mechanical_effect: "Avantage contre charme"
+      
+      - name: "Transe"
+        description: "Repos en 4h au lieu de 8h"
+        mechanical_effect: "Repos court = 4h"
+    
+    cultural_info:
+      homeland: "Forêts du Sud"
+      society: "Hiérarchique, basée sur l'âge et la sagesse"
+      values: ["Harmonie", "Sagesse", "Protection de la nature"]
+      languages: ["Commun", "Elfique", "Sylvestre"]
+    
+    starting_equipment:
+      - "Arc long"
+      - "Flèches (20)"
+      - "Armure de cuir"
+      - "Dague"
+      - "Sac à dos"
+
+  dwarf:
+    name: "Nain"
+    description: "Race robuste et tenace, maîtresse de la forge et des montagnes"
+    lifespan: "300-400 ans"
+    size: "Petit (1,20m - 1,50m)"
+    speed: "7,5 mètres"
+    
+    traits:
+      - name: "Vision dans le noir"
+        description: "Peut voir dans l'obscurité"
+        mechanical_effect: "Vision dans le noir 18m"
+      
+      - name: "Résistance naine"
+        description: "Résistant aux poisons"
+        mechanical_effect: "Avantage contre poison"
+      
+      - name: "Connaissance de la pierre"
+        description: "Expert en géologie et architecture"
+        mechanical_effect: "+2 à tous les jets liés à la pierre"
+      
+      - name: "Robustesse"
+        description: "Points de vie supplémentaires"
+        mechanical_effect: "+1 PV par niveau"
+    
+    cultural_info:
+      homeland: "Montagnes du Nord"
+      society: "Clanique, basée sur l'honneur et la famille"
+      values: ["Honneur", "Travail", "Loyauté familiale"]
+      languages: ["Commun", "Nain", "Géant"]
+    
+    starting_equipment:
+      - "Hache de guerre"
+      - "Armure de mailles"
+      - "Bouclier"
+      - "Marteau de forgeron"
+      - "Outils d'artisan"
+
+  orc:
+    name: "Orc"
+    description: "Race guerrière et fière, souvent mal comprise"
+    lifespan: "60-80 ans"
+    size: "Moyen (1,70m - 2,00m)"
+    speed: "9 mètres"
+    
+    traits:
+      - name: "Force brutale"
+        description: "Bonus à la force"
+        mechanical_effect: "+2 Force"
+      
+      - name: "Intimidation naturelle"
+        description: "Bonus à l'intimidation"
+        mechanical_effect: "+2 Intimidation"
+      
+      - name: "Résistance au combat"
+        description: "Résistant aux dégâts"
+        mechanical_effect: "Résistance aux dégâts physiques"
+      
+      - name: "Fureur de bataille"
+        description: "Bonus de dégâts en combat"
+        mechanical_effect: "+1 dégâts par arme"
+    
+    cultural_info:
+      homeland: "Montagnes de l'Est"
+      society: "Tribale, basée sur la force et l'honneur"
+      values: ["Force", "Honneur", "Loyauté tribale"]
+      languages: ["Commun", "Orc", "Géant"]
+    
+    starting_equipment:
+      - "Épée à deux mains"
+      - "Armure de cuir cloutée"
+      - "Javelots (4)"
+      - "Sac de guerre"
+
+  halfling:
+    name: "Halfelin"
+    description: "Petite race courageuse et optimiste"
+    lifespan: "100-150 ans"
+    size: "Petit (0,90m - 1,20m)"
+    speed: "7,5 mètres"
+    
+    traits:
+      - name: "Chance"
+        description: "Peut relancer un dé par jour"
+        mechanical_effect: "Relance de dé 1/jour"
+      
+      - name: "Courage"
+        description: "Résistant à la peur"
+        mechanical_effect: "Avantage contre peur"
+      
+      - name: "Agilité"
+        description: "Bonus à la dextérité"
+        mechanical_effect: "+2 Dextérité"
+      
+      - name: "Discrétion"
+        description: "Bonus à la furtivité"
+        mechanical_effect: "+2 Furtivité"
+    
+    cultural_info:
+      homeland: "Plaines Centrales"
+      society: "Communautaire, basée sur l'entraide"
+      values: ["Communauté", "Optimisme", "Hospitalité"]
+      languages: ["Commun", "Halfelin"]
+    
+    starting_equipment:
+      - "Fronde"
+      - "Pierres (20)"
+      - "Armure de cuir"
+      - "Dague"
+      - "Sac de voyage"
+
+# Modificateurs raciaux
+racial_modifiers:
+  human:
+    all_attributes: 1
+    
+  elf:
+    dexterity: 2
+    intelligence: 1
+    
+  dwarf:
+    constitution: 2
+    strength: 1
+    
+  orc:
+    strength: 2
+    constitution: 1
+    
+  halfling:
+    dexterity: 2
+    charisma: 1
+
+# Langues par race
+languages:
+  human: ["Commun", "Langue régionale"]
+  elf: ["Commun", "Elfique", "Sylvestre"]
+  dwarf: ["Commun", "Nain", "Géant"]
+  orc: ["Commun", "Orc", "Géant"]
+  halfling: ["Commun", "Halfelin"]
+
+# Cultures et sociétés
+cultures:
+  northern_clans:
+    name: "Clans du Nord"
+    description: "Société naine basée sur l'honneur et la forge"
+    values: ["Honneur", "Travail", "Famille"]
+    typical_occupations: ["Forgeron", "Mineur", "Guerrier"]
+  
+  forest_guardians:
+    name: "Gardiens de la Forêt"
+    description: "Société elfique protectrice de la nature"
+    values: ["Harmonie", "Sagesse", "Protection"]
+    typical_occupations: ["Druide", "Rôdeur", "Mage"]
+  
+  plains_traders:
+    name: "Marchands des Plaines"
+    description: "Société humaine commerçante et ouverte"
+    values: ["Commerce", "Innovation", "Liberté"]
+    typical_occupations: ["Marchand", "Artisan", "Diplomate"]
+  
+  mountain_tribes:
+    name: "Tribus des Montagnes"
+    description: "Société orque basée sur la force et l'honneur"
+    values: ["Force", "Honneur", "Loyauté"]
+    typical_occupations: ["Guerrier", "Chasseur", "Chaman"]
+  
+  cozy_communities:
+    name: "Communautés Accueillantes"
+    description: "Société halfeline chaleureuse et solidaire"
+    values: ["Communauté", "Optimisme", "Hospitalité"]
+    typical_occupations: ["Fermier", "Artisan", "Marchand"]

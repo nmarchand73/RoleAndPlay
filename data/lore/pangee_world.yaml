@@ -1,0 +1,240 @@
+# Univers de Pangée - Rôle'N Play
+# Géographie, histoire et contexte du monde
+
+world_info:
+  name: "Pangée"
+  description: "Continent médiéval-fantastique où la magie et l'acier se côtoient"
+  era: "Médiéval-fantastique"
+  magic_level: "Élevé"
+  technology_level: "Médiéval"
+
+# Géographie
+geography:
+  continents:
+    pangee:
+      name: "Pangée"
+      description: "Continent principal où se déroulent la plupart des aventures"
+      size: "Vaste continent"
+      climate: "Varié - des forêts tempérées aux déserts arides"
+  
+  regions:
+    northern_kingdoms:
+      name: "Royaumes du Nord"
+      description: "Terres froides et montagneuses, patrie des Nains"
+      major_cities: ["Forgefort", "Montclair", "Pierrehaut"]
+      inhabitants: ["Nains", "Humains", "Elfes des neiges"]
+      climate: "Froid et montagneux"
+    
+    central_plains:
+      name: "Plaines Centrales"
+      description: "Vastes prairies et terres agricoles fertiles"
+      major_cities: ["Capitale Royale", "Marchébourg", "Fermeville"]
+      inhabitants: ["Humains", "Halfelins", "Elfes"]
+      climate: "Tempéré"
+    
+    southern_forests:
+      name: "Forêts du Sud"
+      description: "Denses forêts anciennes, domaine des Elfes"
+      major_cities: ["Arbreville", "Lysdor", "Feuillemorte"]
+      inhabitants: ["Elfes", "Druides", "Créatures sylvestres"]
+      climate: "Tempéré forestier"
+    
+    eastern_mountains:
+      name: "Montagnes de l'Est"
+      description: "Chaînes montagneuses riches en minerais et mystères"
+      major_cities: ["Pic-Haut", "Mine-Profonde", "Sommet"]
+      inhabitants: ["Nains", "Orcs", "Créatures montagnardes"]
+      climate: "Montagneux et variable"
+    
+    western_coast:
+      name: "Côte Ouest"
+      description: "Littoral maritime avec ports et cités commerçantes"
+      major_cities: ["Port-Libre", "Marinbourg", "Écume"]
+      inhabitants: ["Humains", "Pirates", "Marchands"]
+      climate: "Océanique"
+    
+    southern_desert:
+      name: "Désert du Sud"
+      description: "Terres arides et mystérieuses, anciennes ruines"
+      major_cities: ["Oasis", "Ruines d'Ancien", "Mirage"]
+      inhabitants: ["Nomades", "Mages du désert", "Créatures du sable"]
+      climate: "Désertique"
+
+# Histoire
+history:
+  ancient_era:
+    name: "Ère Ancienne"
+    description: "Temps des dieux et de la création du monde"
+    duration: "Légendaire"
+    key_events: ["Création du monde", "Première magie", "Naissance des races"]
+  
+  first_age:
+    name: "Premier Âge"
+    description: "Règne des anciens empires et premières civilisations"
+    duration: "Plusieurs millénaires"
+    key_events: ["Empire des Dragons", "Grande Bibliothèque", "Première Guerre"]
+  
+  second_age:
+    name: "Deuxième Âge"
+    description: "Âge des royaumes et de la magie institutionnalisée"
+    duration: "Deux millénaires"
+    key_events: ["Fondation des royaumes", "Écoles de magie", "Traité des Races"]
+  
+  current_age:
+    name: "Âge Actuel"
+    description: "Temps présent, conflits et instabilité"
+    duration: "Depuis 100 ans"
+    key_events: ["Guerre des Trois Couronnes", "Cataclysme Magique", "Résurgence des Ténèbres"]
+
+# Factions et organisations
+factions:
+  royal_guard:
+    name: "Garde Royale"
+    type: "Militaire"
+    allegiance: "Couronne"
+    description: "Force militaire loyale à la couronne"
+    goals: ["Protéger le royaume", "Maintenir l'ordre", "Servir la justice"]
+  
+  mages_guild:
+    name: "Guilde des Mages"
+    type: "Magique"
+    allegiance: "Neutre"
+    description: "Organisation de mages indépendants"
+    goals: ["Préservation du savoir", "Recherche magique", "Équilibre des forces"]
+  
+  thieves_guild:
+    name: "Guilde des Voleurs"
+    type: "Criminelle"
+    allegiance: "Profits"
+    description: "Réseau criminel organisé"
+    goals: ["Contrôle des marchés noirs", "Influence politique", "Richesse"]
+  
+  druids_circle:
+    name: "Cercle des Druides"
+    type: "Nature"
+    allegiance: "Équilibre naturel"
+    description: "Gardians de l'équilibre naturel"
+    goals: ["Protection de la nature", "Équilibre écologique", "Sagesse ancienne"]
+  
+  dark_cult:
+    name: "Culte des Ténèbres"
+    type: "Religieuse"
+    allegiance: "Forces du mal"
+    description: "Secte vouée aux forces obscures"
+    goals: ["Chaos et destruction", "Retour des anciens dieux", "Domination"]
+
+# Conflit actuel
+current_conflict:
+  name: "Guerre des Trois Couronnes"
+  description: "Conflit entre trois royaumes pour la domination de Pangée"
+  participants:
+    - "Royaume du Nord (Nains et Humains)"
+    - "Royaume du Sud (Elfes et Druides)"
+    - "Royaume de l'Est (Orcs et Mages)"
+  
+  causes:
+    - "Disputes territoriales"
+    - "Ressources magiques rares"
+    - "Différences culturelles"
+    - "Influence des factions"
+  
+  current_status: "Escalade des tensions"
+  impact: "Instabilité politique, commerce perturbé, aventuriers recherchés"
+
+# Créatures et bestiaire
+creatures:
+  common:
+    - name: "Loup"
+      type: "Bête"
+      challenge_rating: 1/4
+      description: "Prédateur des forêts"
+    
+    - name: "Gobelin"
+      type: "Humanoïde"
+      challenge_rating: 1/4
+      description: "Petit humanoïde malveillant"
+    
+    - name: "Orc"
+      type: "Humanoïde"
+      challenge_rating: 1/2
+      description: "Guerrier brutal et agressif"
+  
+  magical:
+    - name: "Dragon"
+      type: "Dragon"
+      challenge_rating: "Variable"
+      description: "Créature légendaire et puissante"
+    
+    - name: "Liche"
+      type: "Mort-vivant"
+      challenge_rating: 21
+      description: "Mage immortel et maléfique"
+    
+    - name: "Démon"
+      type: "Fiélon"
+      challenge_rating: "Variable"
+      description: "Créature des plans inférieurs"
+
+# Magie et artefacts
+magic:
+  schools:
+    - "Évocation (Énergie brute)"
+    - "Illusion (Tromperie)"
+    - "Enchantement (Influence mentale)"
+    - "Nécromancie (Mort et mort-vivants)"
+    - "Divination (Voyance)"
+    - "Abjuration (Protection)"
+    - "Transmutation (Transformation)"
+    - "Invocation (Appel d'entités)"
+  
+  artifacts:
+    - name: "Épée de Lumière"
+      type: "Arme légendaire"
+      description: "Épée sainte capable de repousser les ténèbres"
+    
+    - name: "Amulette de Protection"
+      type: "Objet magique"
+      description: "Protège contre les sorts et malédictions"
+    
+    - name: "Grimoire Ancien"
+      type: "Livre magique"
+      description: "Contient des sorts perdus et secrets"
+
+# Économie et commerce
+economy:
+  currency:
+    gold_piece: "Pièce d'or (base)"
+    silver_piece: "Pièce d'argent (1/10 or)"
+    copper_piece: "Pièce de cuivre (1/100 or)"
+  
+  trade_routes:
+    - "Route du Nord (Minerais et métaux)"
+    - "Route du Sud (Bois et herbes)"
+    - "Route de l'Est (Pierres précieuses)"
+    - "Route de l'Ouest (Produits de la mer)"
+  
+  major_industries:
+    - "Métallurgie (Nains)"
+    - "Agriculture (Humains)"
+    - "Artisanat magique (Elfes)"
+    - "Commerce maritime (Ports)"
+
+# Religions et croyances
+religions:
+  pantheon_light:
+    name: "Panthéon de la Lumière"
+    description: "Dieux du bien et de la justice"
+    domains: ["Lumière", "Justice", "Protection", "Guérison"]
+    followers: ["Clercs", "Paladins", "Guerriers saints"]
+  
+  pantheon_dark:
+    name: "Panthéon des Ténèbres"
+    description: "Dieux du mal et de la destruction"
+    domains: ["Ténèbres", "Mort", "Chaos", "Destruction"]
+    followers: ["Nécromanciens", "Cultistes", "Assassins"]
+  
+  nature_spirits:
+    name: "Esprits de la Nature"
+    description: "Forces naturelles et élémentaires"
+    domains: ["Nature", "Éléments", "Animaux", "Saisons"]
+    followers: ["Druides", "Rôdeurs", "Chamanes"]
